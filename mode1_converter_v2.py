@@ -39,7 +39,7 @@ def rgb_to_xyz(rgb: np.ndarray) -> np.ndarray:
 
 def xyz_to_lab(xyz: np.ndarray) -> np.ndarray:
     """xyz: float32, shape (N,3). Returns LAB."""
-    xyz_ref = np.array([95.047, 100.0, 108.883], dtype=np.float32)
+    xyz_ref = np.array([0.95047, 1.0, 1.08883], dtype=np.float32)
     xyz = xyz / xyz_ref
     mask = xyz > 0.008856
     f = np.where(mask, xyz ** (1.0 / 3.0), 7.787 * xyz + 16.0 / 116.0)
